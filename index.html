@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Home Field Advantage — DATA Visualization Final</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: #1a2233;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #0c1b26;
+            color: #fff;
+            padding: 1rem 0;
+        }
+        .nav {
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0 1.5rem;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0.4rem;
+        }
+        nav a {
+            color: #cdd7e3;
+        }
+        nav a:hover {
+            color: #fff;
+        }
+
+        section {
+            margin: 0 auto;
+            padding: 5rem 5rem;
+        }
+
+        h1 {font-size: 3.4rem; }
+        h2 { font-size: 2.3rem; }
+
+        .card {
+            background: #4d320f;
+            color: #fff;
+            padding: 6rem 2.5rem;
+        }
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            width: fit-content;
+        }
+        .tab {
+            font-family: inherit;
+            color: #5b6577;
+            background: transparent;
+            border: none;
+            padding: 0.65rem 1.2rem;
+            cursor: pointer;
+        }
+        .tab:hover {
+            color: #1a2233;
+        }
+        .tab.active {
+            background: #6b401a;
+            color: #fff;
+        }
+
+        .panels { position: relative; }
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        .viz-card {
+            background: #fff;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            border: 1px solid rgba(12,27,38,0.06);
+        }
+        .viz-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .viz-card > p {
+            margin-bottom:
+            1.5rem;
+        }
+        .viz-card img {
+            max-width: 1080px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: #5b6577;
+            border-top: 1px solid rgba(12,27,38,0.08);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <div class="logo">Home Field Advantage in the NFL: Adam and Andy</div>
+            <nav>
+                <ul>
+                    <li><a href="#introduction">Intro</a></li>
+                    <li><a href="#visualizations">Visualizations</a></li>
+                    <li><a href="#aboutData">About the Data</a></li>
+                    <li>DATA 303 Final Project</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section id="introduction">
+        <div class="card">
+            <h1>Quantifying Home Field Advantage in the NFL</h1>
+            <h2>Analysis</h2>
+            <p>The objective of our research was to determine how much home field advantage matters in the NFL. We broke our objective down into finer research questions:</p>
+            <br>
+            <ol>
+                <li>How has home field advantage varied over time?</li>
+                <li>Do certain teams benefit more from home field advantage, or is it consistent across teams?</li>
+                <li>Can we quantify the difference that playing on a home vs. away field makes?</li>
+            </ol>
+            <br>
+            <p>To answer these questions, we pulled from 28 years of NFL games, 1999-2026. I used a larger dataset than the one I chose for my progress check visualization. Cleaning the data and removing null values was easy, but some other manipulation was necessary. It included:</p>
+            <br>
+            <ul>
+                <li>Renaming team codes to the full team names</li>
+                <li>Pivoting entries so that each row represents a team outcome per game rather than just a game</li>
+                <li>Pooling game data by team and filtering for regular games (not preseason, etc.) played on teamed fields</li>
+            </ul>
+            <br>
+            <p>As I worked on moving my PyPlot visualization from the progress check to Tableau, I realized my pooling method was wrong and biasing the data: instead of calculating the average win rate per team over the full time span of the data, I was calculating the yearly win rate and then averaging it. This didn't create too much of a difference, but I'm glad I know my data is accurate now.</p>
+            <br>
+            <p>To represent the data creatively, I decided to make a butterfly histogram. This was similar to the approach I took before the progress check, but I removed the box plots because they became unnecessary once I found a larger dataset. I added interactivity by letting the user filter by year and team, and this opened the door to a few new insights.</p>
+        </div>
+    </section>
+    <section id="visualizations">
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="0">Visualization 1</button>
+            <button class="tab" data-tab="1">Visualization 2</button>
+        </div>
+
+        <div class="panels">
+            <div class="panel active">
+                <div class="viz-card">
+                    <h3>Visualization 1: Adam</h3>
+                    <div class='tableauPlaceholder' id='viz1797381493162' style='position: relative'><noscript><a href='#'><img alt='Dashboard ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Fi&#47;FinalButterflyHistogram&#47;Dashboard&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='FinalButterflyHistogram&#47;Dashboard' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Fi&#47;FinalButterflyHistogram&#47;Dashboard&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797381493162');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='827px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+                    <p>Our first visualization is a histogram that shows the mean win rates for all teams, separated by home vs. away games. I chose a butterfly histogram because it elegantly highlights the differences between the two sides. When filtered over all teams and seasons, the trend is clear and separable: home teams win about 56% of the time. Filtered into smaller year ranges, the data becomes noisy and sparse, and I think the transition to order when all of the data is aggregated is a beautiful demonstration of the Central Limit Theorem. Highlighting by team, we can see that almost every team showed a significant home field advantage, although a few (The Saints, Giants, Eagles) had very little.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="viz-card">
+                    <h3>Visualization 2: Andy</h3>
+                    <div class='tableauPlaceholder' id='viz1797392638479' style='position: relative'><noscript><a href='#'><img alt='Has Home-Field Advantage Declined in the NFL?Regular-season home win rates, 2000–2025 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;QM&#47;QM9RYNFW7&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='path' value='shared&#47;QM9RYNFW7' /> <param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;QM&#47;QM9RYNFW7&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797392638479');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='100%';vizElement.style.height='750px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+                    <p><p>Our second visualization is a line graph that shows how home field advantage in the NFL has changed over time from 2000 to 2025. I chose to include a reference line at 50% to make it easier to find seasons where home field advantage was present. Although there is quite a bit of fluctuation from year to year, the downward trend line suggests that home field advantage has become less pronounced over time. One particularly interesting observation is the decline in home win rates around 2020, which could potentially be attributed to the lack of spectators during COVID-19. I added interactivity by letting the user filter by team and season, allowing them to see whether individual teams follow the same general trend as the NFL as a whole. However, when filtering by individual teams, the data becomes much more variable due to the smaller sample size. This is also why I included the total number of games in the tooltip.</p></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+        <section id="aboutData">
+        <div class="card">
+            <h2>About the Dataset</h2>
+            <p>We got our data from the NFLVerse (nflverse.nflverse.com), a dataset of NFL games from 1999 to the present, hosted on OpenData (tryopendata.ai/datasets/nflverse/games). The original set includes a swath of data points, including home/away teams/scores, date/time, coaches, wind conditions, and more, but we filtered for relevant columns only. NFLVerse also publishes play-by-play data, an incredible level of granularity. All of the data is open-source, and gives fans and analysts of all levels the ability to draw conclusions and develop strategies.</p>
+        </div>
+    </section>
+    <footer>
+        <p>Adam Allegro and Andy Huang</p>
+        <p>Data source: <a href="https://tryopendata.ai/datasets/nflverse/games">nflverse</a></p>
+    </footer>
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const panels = document.querySelectorAll('.panel');
+        tabs.forEach((tab, index) => {tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                panels[index].classList.add('active');
+            });});
+    </script>
+
+</body>
+</html>
